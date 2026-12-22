@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MiG Solutions - Ground-breaking Business Ideas">
+  <title>MiG Solutions | Ground-breaking Business Ideas</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #242424;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 90%; max-width: 1200px; margin: auto; }
+
+    /* Header and navigation */
+    header {
+      background: #fff;
+      padding: 20px 0;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+    .navbar { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 27px; font-weight: 800; color: #222; letter-spacing: 1px; }
+    .logo span { color: #1689b9; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: #1689b9; }
+    .menu-toggle {
+      display: none; border: 0; background: transparent;
+      font-size: 28px; cursor: pointer; color: #173c55;
+    }
+
+    /* Shared elements */
+    section { padding: 85px 0; }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer;
+      background: #1689b9; color: #fff; padding: 13px 30px;
+      border-radius: 3px; font-weight: 700; transition: .2s;
+      font-size: 15px;
+    }
+    .btn:hover { background: #08678f; transform: translateY(-2px); }
+    .section-heading { text-align: center; margin-bottom: 48px; }
+    .section-heading span, .eyebrow {
+      color: #1689b9; font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 2.5px;
+    }
+    .section-heading h2 { font-size: 36px; margin-top: 7px; }
+
+    /* Hero */
+    .hero {
+      min-height: 590px; display: flex; align-items: center;
+      color: #fff; padding: 76px 0;
+      background: linear-gradient(110deg, #081727, #0b4769);
+    }
+    .hero-layout {
+      display: grid; grid-template-columns: 1.02fr .98fr;
+      align-items: center; gap: 54px;
+    }
+    .hero-content { max-width: 650px; }
+    .hero h1 { font-size: 17px; font-weight: 600; color: #83d2f2; margin-bottom: 15px; }
+    .hero h2 { font-size: clamp(40px, 5.2vw, 62px); line-height: 1.1; margin-bottom: 24px; }
+    .hero p { max-width: 600px; color: #e0e8ed; font-size: 17px; margin-bottom: 32px; }
+    .hero-image-wrap {
+      position: relative; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.16);
+    }
+    .hero-image {
+      display: block; width: 100%; aspect-ratio: 5 / 4;
+      object-fit: cover;
+    }
+    .hero-image-wrap::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(8,23,39,.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Services */
+    .services { background: #fff; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .service-card {
+      border: 1px solid #e9edf0; background: #fff;
+      overflow: hidden; transition: .25s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.08); }
+    .service-image { display: block; width: 100%; height: 215px; object-fit: cover; }
+    .service-card-content { padding: 24px 25px 30px; }
+    .service-card h3 { font-size: 21px; margin-bottom: 10px; }
+    .service-card p { color: #727b81; font-size: 15px; }
+
+    /* Combined About section */
+    .intro { background: #f4f8fa; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 55px;
+    }
+    .about-image {
+      display: block; width: 100%; height: 100%;
+      min-height: 480px; object-fit: cover; border-radius: 4px;
+    }
+    .about-copy h2 { color: #173c55; font-size: 35px; line-height: 1.2; margin: 9px 0 18px; }
+    .about-copy h2.subheading { font-size: 29px; margin-top: 30px; }
+    .about-copy p { color: #68747b; margin-bottom: 16px; }
+
+    /* Contact */
+    .contact { background: #f3f7fa; }
+    .contact .section-heading { margin-bottom: 42px; }
+    .contact .section-heading h2 { color: #173c55; }
+    .contact .section-heading p { color: #727b81; margin-top: 12px; }
+    .contact-wrapper {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px;
+      background: #fff; padding: 42px; border-radius: 5px;
+      box-shadow: 0 5px 30px rgba(0,0,0,.06);
+    }
+    .contact-info h3 { color: #173c55; font-size: 27px; margin-bottom: 18px; }
+    .contact-info p { color: #727b81; margin-bottom: 17px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+    .form-group input, .form-group textarea {
+      display: block; width: 100%; padding: 13px 14px;
+      border: 1px solid #d9e0e4; border-radius: 3px;
+      font: inherit; font-size: 15px; outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: #1689b9; }
+    .form-group textarea { resize: vertical; min-height: 145px; }
+    .contact-form button { font-family: inherit; }
+
+    /* Footer */
+    footer { background: #101b23; color: #aaa; padding: 32px 0; text-align: center; }
+    footer .logo { color: #fff; margin-bottom: 7px; }
+    footer p { font-size: 13px; }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; flex-direction: column; position: absolute;
+        top: 72px; left: 0; width: 100%; background: #fff;
+        padding: 24px; gap: 18px; box-shadow: 0 8px 15px rgba(0,0,0,.08);
+      }
+      .nav-links.active { display: flex; }
+      .hero { min-height: 510px; padding: 64px 0; }
+      .hero-layout { grid-template-columns: 1fr; gap: 34px; }
+      .hero-content { max-width: 100%; }
+      .hero-image-wrap { max-width: 680px; }
+      .hero-image { aspect-ratio: 16 / 9; }
+      .services-grid, .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+      .about-image { min-height: 280px; max-height: 380px; }
+      .section-heading h2 { font-size: 30px; }
+      .about-copy h2 { font-size: 30px; }
+      .contact-wrapper { padding: 25px; gap: 25px; }
+      section { padding: 65px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">MiG<span> Solutions</span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation"
+              aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">MiG Solutions</a></li>
+        <li><a href="#services" onclick="closeMenu()">Services</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <h1>MiG Solutions</h1>
+          <h2>Ground-breaking Business Ideas</h2>
+          <p>
+            Smart solutions are at the core of all that we do. Our main goal
+            is finding smart ways of using technology that will help build a
+            better tomorrow for everyone, everywhere.
+          </p>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="images/hero-business-ideas.jpg"
+               alt="A team collaborating on innovative business ideas in a modern office">
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span>Our Expertise</span>
+          <h2>What We Do</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <img class="service-image" src="images/service-smart-solutions.jpg"
+                 alt="Team collaborating on a business project">
+            <div class="service-card-content">
+              <h3>Smart Solutions</h3>
+              <p>
+                Smart solutions are at the core of all that we do at MiG
+                Solutions Limited. We find innovative ways of using
+                technology to build a better tomorrow.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-image" src="images/service-innovation.jpg"
+                 alt="Technology and software development workspace">
+            <div class="service-card-content">
+              <h3>Innovation</h3>
+              <p>
+                With our innovative and insightful approach, we strive to
+                enhance our users' everyday experiences through technology.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img class="service-image" src="images/service-research.jpg"
+                 alt="Business professionals discussing strategy">
+            <div class="service-card-content">
+              <h3>Research &amp; Insights</h3>
+              <p>
+                We dedicate time and resources to researching market needs,
+                user habits and motives to help provide excellent solutions.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="container about-grid">
+        <div>
+          <img class="about-image" src="images/about-mig-solutions.jpg"
+               alt="Professional team working together">
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">About MiG Solutions</span>
+          <h2>MiG Solutions Limited</h2>
+          <p>
+            Smart solutions are at the core of all that we do at MiG
+            Solutions Limited. Our main goal is finding smart ways of using
+            technology that will help build a better tomorrow for everyone,
+            everywhere.
+          </p>
+          <p>
+            Founded in 2013, our incredible team of engineers, programmers,
+            designers and experts have worked tirelessly to bring MiG
+            Solutions Limited to the forefront of the industry.
+          </p>
+
+          <h2 class="subheading">Why You'll Love Us</h2>
+          <p>
+            With our innovative and insightful approach, we strive to
+            enhance our users' everyday experiences.
+          </p>
+          <p>
+            We dedicate time and resources to researching market needs,
+            user habits and motives to provide excellent solutions.
+          </p>
+          <p>
+            We work to become the technological standard, providing
+            big-picture insights which industry leaders not only approve
+            of, but also depend on.
+          </p>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span>Get in touch</span>
+          <h2>Let's Talk</h2>
+          <p>
+            Have a project in mind or want to find out more about what we do?
+            We'd love to hear from you.
+          </p>
+        </div>
+
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h3>Let's Work Together</h3>
+            <p>
+              Get in touch with MiG Solutions Limited and a member of our
+              team will be happy to discuss your requirements.
+            </p>
+            <p><strong>MiG Solutions Limited</strong></p>
+            <p>We look forward to hearing from you.</p>
+          </div>
+
+          <div class="contact-form">
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key"
+                     value="bfec96f8-332e-4ea1-8114-0b059bdf2f63">
+              <input type="hidden" name="subject"
+                     value="New Website Enquiry - MiG Solutions">
+              <input type="checkbox" name="botcheck" tabindex="-1"
+                     autocomplete="off" style="display:none">
+
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email address" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message"
+                          placeholder="How can we help?" required></textarea>
+              </div>
+
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">MiG<span> Solutions</span></div>
+      <p>&copy; 2026 MiG Solutions Limited. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navLinks");
+      const button = document.querySelector(".menu-toggle");
+      const isOpen = menu.classList.toggle("active");
+      button.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeMenu() {
+      const menu = document.getElementById("navLinks");
+      const button = document.querySelector(".menu-toggle");
+      menu.classList.remove("active");
+      button.setAttribute("aria-expanded", "false");
+    }
+  </script>
+</body>
+</html>

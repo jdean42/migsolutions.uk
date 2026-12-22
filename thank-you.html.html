@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thank you for contacting MiG Solutions.">
+  <title>Thank You | MiG Solutions</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #242424;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      padding: 20px 0;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #222;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #1689b9;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: #1689b9;
+    }
+
+    /* Main success section */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero {
+      width: 100%;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 80px 20px;
+
+      background:
+        linear-gradient(
+          110deg,
+          rgba(8,23,39,.94),
+          rgba(11,71,105,.78)
+        ),
+        linear-gradient(135deg, #173c55, #1689b9);
+    }
+
+    .success-content {
+      max-width: 720px;
+      margin: auto;
+    }
+
+    /* Success icon */
+    .success-icon {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 30px;
+      border: 3px solid #83d2f2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #83d2f2;
+      font-size: 48px;
+      font-weight: 400;
+    }
+
+    .eyebrow {
+      color: #83d2f2;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 35px;
+      color: #e0e8ed;
+      font-size: 17px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      border: 0;
+      cursor: pointer;
+      background: #1689b9;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 3px;
+      font-weight: 700;
+      transition: .2s;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background: #08678f;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: #101b23;
+      color: #aaa;
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer .logo {
+      color: #fff;
+      margin-bottom: 7px;
+    }
+
+    footer p {
+      font-size: 13px;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero {
+        min-height: 510px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .success-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 42px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 23px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        MiG<span> Solutions</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">MiG Solutions</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <section class="hero">
+      <div class="success-content">
+
+        <div class="success-icon" aria-hidden="true">
+          &#10003;
+        </div>
+
+        <div class="eyebrow">Thank You</div>
+
+        <h1>Form submitted successfully!</h1>
+
+        <p>
+          Thank you for reaching out to us.<br>
+          We'll review your submission and get back to you soon.
+        </p>
+
+        <a href="index.html" class="btn">
+          &#8592; Go Back to Home Page
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="logo">
+        MiG<span> Solutions</span>
+      </div>
+
+      <p>
+        &copy; 2026 MiG Solutions Limited. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
