@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Page not found - MiG Solutions">
+  <title>404 - Page Not Found | MiG Solutions</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column;
+      font-family: Arial, Helvetica, sans-serif; color: #242424;
+      line-height: 1.7; background: #f4f8fa;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    header { background: #fff; padding: 20px 0; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+    .navbar { display: flex; align-items: center; justify-content: space-between; }
+    .logo { color: #222; font-size: 27px; font-weight: 800; letter-spacing: 1px; }
+    .logo span, footer .logo span { color: #1689b9; }
+    .home-link { color: #173c55; font-size: 14px; font-weight: 700; }
+    .home-link:hover { color: #1689b9; }
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 75px 0; text-align: center; color: #fff;
+      background: linear-gradient(110deg, rgba(8,23,39,.94), rgba(11,71,105,.86)),
+                  linear-gradient(135deg, #173c55, #1689b9);
+    }
+    .error-content { width: 90%; max-width: 720px; }
+    .error-code {
+      color: #83d2f2; font-size: clamp(100px, 22vw, 190px);
+      font-weight: 800; line-height: 1; letter-spacing: -8px; margin-bottom: 18px;
+    }
+    .error-content h1 { font-size: clamp(29px, 5vw, 42px); line-height: 1.2; margin-bottom: 18px; }
+    .error-content p { max-width: 560px; margin: 0 auto 32px; color: #e0e8ed; font-size: 17px; }
+    .btn {
+      display: inline-block; padding: 13px 30px; border-radius: 3px;
+      background: #1689b9; color: #fff; font-size: 15px; font-weight: 700; transition: .2s;
+    }
+    .btn:hover { background: #08678f; transform: translateY(-2px); }
+    footer { background: #101b23; color: #aaa; padding: 28px 0; text-align: center; }
+    footer .logo { color: #fff; margin-bottom: 7px; }
+    footer p { font-size: 13px; }
+    @media (max-width: 600px) {
+      header { padding: 17px 0; }
+      .logo { font-size: 23px; }
+      main { padding: 65px 0; }
+      .error-code { letter-spacing: -4px; }
+      .error-content p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="/" class="logo" aria-label="MiG Solutions home">MiG<span> Solutions</span></a>
+      <a href="/" class="home-link">Back to Home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="error-content">
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1>Oops! Page Not Found</h1>
+      <p>
+        Sorry, the page you're looking for doesn't seem to exist.
+        It may have been moved, deleted, or the address may have
+        been entered incorrectly.
+      </p>
+      <a href="/" class="btn">Return to Homepage</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">MiG<span> Solutions</span></div>
+      <p>&copy; 2026 MiG Solutions Limited. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
